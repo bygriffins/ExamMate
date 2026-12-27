@@ -5,7 +5,6 @@ import './marketing.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://exammate.geegee.co.ke'),
-  alternates: { canonical: '/' },
   title: 'ExamMate — Make every study session count',
   description: 'Turn exam questions into clear, organised answers. Study at your pace with guided reading, voice tools and saved work.',
   appleWebApp: { capable: true, title: 'ExamMate' },
