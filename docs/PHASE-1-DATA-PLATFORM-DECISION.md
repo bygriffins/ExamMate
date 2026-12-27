@@ -47,15 +47,15 @@ Sources:
 
 ## Region and Kenya data considerations
 
-Supabase's current published region list includes Singapore (`ap-southeast-1`) and Frankfurt (`eu-central-1`), but does not list an African region. Its documentation says the selected region determines where primary project data is stored, while some processing may occur outside that region. A project's region cannot be changed in place; moving later requires migration to another project.
+Supabase's current published region list includes Mumbai (`ap-south-1`), Singapore (`ap-southeast-1`) and Frankfurt (`eu-central-1`), but does not list an African region. Mumbai and Singapore are the first candidates to benchmark for Kenya-facing latency; geography alone does not establish network performance. Its documentation says the selected region determines where the primary database, Auth service and Storage origin are hosted, while limited processing and global CDN caching may occur outside that region. A project's region cannot be changed in place; moving later requires migration to another project.
 
 Do not choose a region based only on a map. Before creating the project:
-1. Compare measured request latency from Kenya to Singapore and Frankfurt using a non-sensitive test.
+1. Compare measured request latency from Kenya to Mumbai and Singapore using a non-sensitive test. Include Frankfurt only if there is a specific operational or legal reason to consider Europe.
 2. Review the current Data Processing Addendum, subprocessors, support access, backups and any cross-border transfer mechanism.
 3. Review Kenya Data Protection Act obligations and ODPC guidance for the actual data and user ages.
 4. Record the chosen region and the reason in this decision record before real learner data is introduced.
 
-Singapore is a reasonable first region to test for Kenya-facing latency, not a final approved data-residency decision. Region choice is effectively a migration decision because it cannot simply be edited later.
+Mumbai and Singapore are candidates, not approved choices. Select only after a repeatable latency test from Kenya and a data-processing review. Region choice is effectively a migration decision because it cannot simply be edited later.
 
 Sources:
 - https://supabase.com/docs/guides/platform/regions
