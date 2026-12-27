@@ -132,7 +132,7 @@ Do not claim cross-device continuity until account identity, server persistence,
 - Applied migrations are checked into `supabase/migrations/` and match the remote migration history:
   - `20261227222012_initial_identity_foundation.sql`
   - `20261227222042_identity_foundation_hardening.sql`
-  - `20261227222143_restrict_client_write_columns.sql`
+  - `20261227222148_restrict_client_write_columns.sql`
 - Created `public.student_profiles` (one row per Auth user; own-row RLS; display name and locale only).
 - Created append-only `public.consent_events` (own-row read/insert; no client update/delete; not a substitute for guardian consent or age verification).
 - Created `private.audit_events` (RLS enabled, service-role-only policy, no browser-role schema access).
