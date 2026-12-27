@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - "phase-0/**"
+      - "phase1-*"
   pull_request:
     branches:
       - main
