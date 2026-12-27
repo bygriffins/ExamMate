@@ -132,11 +132,12 @@ Do not claim cross-device continuity until account identity, server persistence,
 - Applied migrations are checked into `supabase/migrations/` and match the remote migration history:
   - `20261227222012_initial_identity_foundation.sql`
   - `20261227222042_identity_foundation_hardening.sql`
+  - `20261227222143_restrict_client_write_columns.sql`
 - Created `public.student_profiles` (one row per Auth user; own-row RLS; display name and locale only).
 - Created append-only `public.consent_events` (own-row read/insert; no client update/delete; not a substitute for guardian consent or age verification).
 - Created `private.audit_events` (RLS enabled, service-role-only policy, no browser-role schema access).
 - RLS is enabled on all three tables. The anonymous role cannot read profiles; authenticated users have only the profile and consent privileges defined by the migration.
-- The profile `updated_at` field is maintained by a database trigger.
+- The profile `updated_at` field is maintained by a database trigger. Client writes are column-restricted: account holders cannot set timestamps or change ownership; consent capture timestamps/channel are database-controlled.
 - No Auth users, learner records, content, or real personal data have been inserted.
 - Supabase checks report no remaining RLS-policy or permission findings. The remaining linter notices are unused indexes on currently empty tables; these are expected before the pilot generates query traffic and should be reassessed with real query plans.
 - No app dependencies, application source, production Vercel settings, Redis licensing code, local history, or Android files have been changed.
