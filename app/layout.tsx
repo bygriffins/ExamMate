@@ -3,6 +3,8 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://exammate.geegee.co.ke'),
+  alternates: { canonical: '/' },
   title: 'ExamMate',
   description: 'Photograph exam questions, get organised answers, and listen line by line while you study.',
   // Lets iPhone users add the site to their Home Screen and open it full screen, like an app.
