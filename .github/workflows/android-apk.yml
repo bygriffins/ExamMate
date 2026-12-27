@@ -60,7 +60,7 @@ jobs:
 
       - name: Build the web bundle and sync it into the Android project
         env:
-          NEXT_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL || secrets.NEXT_PUBLIC_API_URL || 'https://exam-mate-one.vercel.app' }}
+          NEXT_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL || secrets.NEXT_PUBLIC_API_URL || 'https://exammate.geegee.co.ke' }}
           NEXT_PUBLIC_SUPPORT_URL: ${{ vars.NEXT_PUBLIC_SUPPORT_URL || secrets.NEXT_PUBLIC_SUPPORT_URL || '' }}
         run: npm run cap:sync
 
