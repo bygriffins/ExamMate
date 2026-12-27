@@ -38,7 +38,7 @@ Keep the current Next.js application as a modular monolith. Do not introduce mic
 - **AI module:** server-only provider adapter; curriculum-grounded prompts; clear uncertainty; no client-held provider secret.
 - **Analytics module:** aggregate, minimise and separate product telemetry from identifiable student records.
 
-A relational database is the preferred candidate for linked learning records and integrity constraints. Select the provider only after comparing operational cost, region/data-transfer implications, backups, access control, migration/export, and the existing deployment environment. Redis remains suitable for short-lived rate limits, caching and existing licence operations; it should not become the canonical store for a growing relational learning history.
+A relational database is the preferred candidate for linked learning records and integrity constraints. Supabase Postgres + Supabase Auth is the approved learning-data platform. Select the project region only after comparing measured Kenya-facing latency and reviewing data-transfer implications, backups, access control, migration/export, and the existing deployment environment. Redis remains suitable for short-lived rate limits, caching and existing licence operations; it should not become the canonical store for a growing relational learning history.
 
 ## Proposed minimum logical records
 
@@ -123,4 +123,4 @@ Do not claim cross-device continuity until account identity, server persistence,
 
 ## Current decision
 
-**Do not implement a new database, authentication provider or schema yet.** The current repo audit does not establish the right provider, account-recovery flow, child-consent process or safe migration path. First complete the decisions and staging setup above. The successful CI run proves the existing branch builds and tests; it does not prove these future features are implemented or pilot-ready.
+**Supabase is approved, but do not connect it or implement a schema yet.** The development project region, account-recovery flow, threat model, child-consent process and safe migration path remain open. First complete the region/data-transfer review and create an isolated development project with synthetic data. The successful CI run proves the existing branch builds and tests; it does not prove these future features are implemented or pilot-ready.
