@@ -14,28 +14,22 @@ const SUPPORT_URL = process.env.NEXT_PUBLIC_SUPPORT_URL || '';
 
 export default function Download() {
   return (
-    <>
-      <div className="bg" aria-hidden="true" />
-      <main className="auth">
-        <section className="glass auth-card dl">
-          <div className="logo"><img src="/icon-256.png" alt="" width={84} height={84} /></div>
-          <h1>ExamMate</h1>
-          <p className="sub">Bring a question. Get a clearer answer. Study at your own pace.</p>
-          <h2 className="dl-platform" style={{ fontSize: 19, fontWeight: 700, letterSpacing: '-0.02em' }}>On Android</h2>
-          {APK_URL ? <a className="btn primary lg" href={APK_URL}>Download for Android</a> : <p className="notice">The Android download link is not set up yet.</p>}
-          <ol className="steps">
-            <li><span className="step-num">1</span><div><b>Download and open the file</b><p>Open it from Chrome&rsquo;s Downloads or the Files app.</p></div></li>
-            <li><span className="step-num">2</span><div><b>Install ExamMate</b><p>If your phone asks, allow installs from the app you used to download the file.</p></div></li>
-            <li><span className="step-num">3</span><div><b>Activate your access</b><p>Open ExamMate and enter the licence key you received. You only need to do this once on that device.</p></div></li>
-          </ol>
-          <h2 className="dl-platform" style={{ fontSize: 19, fontWeight: 700, letterSpacing: '-0.02em', marginTop: 10 }}>On iPhone</h2>
-          <p className="notice">Open the web app in Safari, then use Share → Add to Home Screen to keep ExamMate on your home screen.</p>
-          <a className="btn secondary lg" href="/study">Open ExamMate in Safari</a>
-          <a className="link" href="/study">Prefer the browser? Open the web version</a>
-          {SUPPORT_URL && <a className="link" href={SUPPORT_URL} target="_blank" rel="noopener noreferrer">Need a licence? Contact support</a>}
-          <a className="link" href="/">Back to ExamMate</a>
-        </section>
-      </main>
-    </>
+    <main className="em-site em-download-page">
+      <header className="em-header">
+        <a className="em-wordmark" href="/"><span className="em-mark">e.</span><span>exammate</span></a>
+        <nav aria-label="Main navigation"><a href="/">Home</a><a href="/study">Study</a><a className="is-current" href="/download">Get the app</a></nav>
+        <a className="em-header-cta" href="/app">Open ExamMate <span>↗</span></a>
+      </header>
+      <section className="em-download-content">
+        <p className="em-kicker"><i/> TAKE YOUR STUDY DESK WITH YOU</p>
+        <h1>Study wherever<br/><em>you are.</em></h1>
+        <p>Install ExamMate on Android, or open the study workspace in your browser. Your next session is a few steps away.</p>
+        {APK_URL ? <a className="em-button em-button-ink" href={APK_URL}>Download for Android <span>↗</span></a> : <p className="em-download-notice">The Android download link is not set up yet.</p>}
+        <div className="em-download-steps"><article><b>01</b><div><strong>Download the file</strong><p>Open the APK from Chrome Downloads or your phone's Files app.</p></div></article><article><b>02</b><div><strong>Install ExamMate</strong><p>If prompted, allow your browser or file manager to install the app.</p></div></article><article><b>03</b><div><strong>Activate your access</strong><p>Open ExamMate and enter the licence key you received. You only need to do this once on that device.</p></div></article></div>
+        <div className="em-download-browser"><span>NO INSTALLATION?</span><a href="/app">Open the web app instead ↗</a></div>
+        {SUPPORT_URL && <a className="em-text-link" href={SUPPORT_URL} target="_blank" rel="noopener noreferrer">Need a licence? Contact support ↗</a>}
+      </section>
+      <footer className="em-footer"><a className="em-wordmark" href="/"><span className="em-mark">e.</span><span>exammate</span></a><span>Learning, one question at a time.</span><div><a href="/">Home</a><a href="/study">Study</a><a href="/app">Open app</a></div><small>© {new Date().getFullYear()} ExamMate · A GeeGee Co. product</small></footer>
+    </main>
   );
 }
