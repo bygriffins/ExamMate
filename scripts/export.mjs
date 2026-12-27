@@ -25,7 +25,7 @@ try {
 const apiUrl = (process.env.NEXT_PUBLIC_API_URL || '').trim().replace(/\/+$/, '');
 if (!/^https?:\/\/[^\s/]+/.test(apiUrl)) {
   throw new Error('NEXT_PUBLIC_API_URL is missing or is not a web address. The app needs it to reach your server. ' +
-    'Set it to your deployed site, for example https://exam-mate-one.vercel.app, in .env.local on your computer, ' +
+    'Set it to your deployed site, for example https://exammate.geegee.co.ke, in .env.local on your computer, ' +
     'or as a Variable named NEXT_PUBLIC_API_URL in GitHub (Settings, Secrets and variables, Actions, Variables).');
 }
 process.env.NEXT_PUBLIC_API_URL = apiUrl;
