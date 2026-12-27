@@ -64,8 +64,9 @@ Do not collect real children's names, dates of birth, school identifiers, contac
 
 ## Development project configuration
 
-Once the owner creates the isolated Supabase development project:
-- choose Singapore (`ap-southeast-1`) for development only;
+The isolated Supabase development project has now been created. Its current configuration is:
+- Project: `exammate-dev` (`vigisrarfmawwreewthe`), Singapore (`ap-southeast-1`), Free organization tier, PostgreSQL 17, status `ACTIVE_HEALTHY`;
+- use Singapore (`ap-southeast-1`) for development only;
 - use the Free plan only for synthetic-data development and accept its pause/no-automatic-backup limitations;
 - disable public sign-ups until invitation, eligibility and privacy controls are implemented;
 - configure only local development and exact preview URLs in Auth redirects;
@@ -130,6 +131,8 @@ Once the owner creates the isolated Supabase development project:
 - ODPC, Guidance Notes for Cross-border Data Transfers (2026): https://odpc.go.ke/wp-content/uploads/2026/09/ODPC-%E2%80%93-Guidance-Notes-for-Cross-border-Data-Transfers.pdf
 - Kenya Data Protection Act and General Regulations: https://www.odpc.go.ke/
 
-## Current project status
+## Current project status — 28 December 2026
 
-This review does not create a Supabase project, connect credentials, alter the production application, or authorise real learner-data processing. The owner-controlled project creation step remains necessary before cloud integration can be tested. Until the regulatory gates are complete, all cloud test data must be synthetic.
+The isolated `exammate-dev` project is live and has the initial identity foundation migrations applied. The project contains only empty tables and no Auth users or learner data. Database schema and RLS verification are recorded in the Phase 1 implementation status. The project's publishable key is available from Supabase, but credentials have not been added to the repository or Vercel.
+
+This review does not authorise real learner-data processing, public sign-up, or production integration. Until the regulatory gates are complete, all cloud test data must be synthetic. The Free plan has no automatic database backups and may pause after inactivity; it is suitable only for this temporary development foundation, not a production data-retention commitment.
