@@ -3,11 +3,11 @@
 Date: 2026-12-28
 Repository: `bygriffins/ExamMate`
 Working branch: `phase-0/pilot-readiness-audit`
-Status: **Provisional recommendation — no provider account or database created**
+Status: **Provider approved by owner — development project and region not yet provisioned**
 
 ## Decision in brief
 
-Use **Supabase Postgres + Supabase Auth as the preferred pilot candidate**, subject to owner approval of the provider, the selected hosting region, the data-processing terms, and the pilot's age/consent policy.
+Use **Supabase Postgres + Supabase Auth** as ExamMate's approved learning-data platform. The owner has selected Supabase. The development project, region, data-processing review, and pilot age/consent policy remain separate gates.
 
 Do not connect it to production yet. Do not create tables containing real learner data. First create a separate development project, verify the region and security configuration, and prove the integration with synthetic test accounts only.
 
@@ -120,9 +120,11 @@ This record does not approve:
 
 ## Approval required before Gate A
 
-The owner must approve:
-1. Supabase as the provider candidate.
-2. The development project's region after latency and data-transfer review.
-3. Creating a separate development project using synthetic data only.
+The remaining prerequisites are:
+1. Select the development project's region after latency and data-transfer review.
+2. Review the current data-processing terms and cross-border transfer implications.
+3. Create a separate development project using synthetic data only.
 
-Until then, continue with codebase review and test design only.
+Supabase provider selection is approved; these remaining gates are not.
+
+Until the remaining Gate A prerequisites are satisfied, continue with codebase review and test design only. No Supabase project has been created or connected.
