@@ -2,61 +2,66 @@ import type { Metadata } from 'next';
 import App from '../src/components/App';
 
 export const metadata: Metadata = {
-  title: 'ExamMate — Make every study session count',
-  description: 'Turn exam questions into clear, organised answers. Study at your pace with guided reading, voice tools and saved work.',
+  title: 'ExamMate — Learn beyond the answer',
+  description: 'A study companion that helps you work through questions, understand explanations and build better study habits.',
 };
 
 export default function HomePage() {
-  // Native builds open the existing study app directly. The hosted website gets the public homepage.
+  // Native Android and iOS builds continue to open the actual study app.
   if (process.env.EXAMMATE_NATIVE === '1') return <App />;
 
   return (
-    <main className="marketing">
-      <header className="site-header">
-        <a className="brand" href="/" aria-label="ExamMate home"><img src="/icon-256.png" alt="" width="38" height="38" /><span>ExamMate</span></a>
-        <nav className="main-nav" aria-label="Main navigation"><a href="/about">About</a><a href="#how-it-works">How it works</a><a href="#features">What you can do</a></nav>
-        <div className="header-actions"><a className="text-link" href="/study">Open app</a><a className="button button-dark button-small" href="/download">Download app <span>↗</span></a></div>
+    <main className="em-site em-home">
+      <header className="em-header">
+        <a className="em-wordmark" href="/" aria-label="ExamMate home"><span className="em-mark">e.</span><span>exammate</span></a>
+        <nav aria-label="Main navigation"><a className="is-current" href="/">Home</a><a href="/study">Study</a><a href="/download">Get the app</a></nav>
+        <a className="em-header-cta" href="/app">Open ExamMate <span>↗</span></a>
       </header>
-      <section className="hero-section">
-        <div className="hero-copy">
-          <p className="eyebrow"><span className="eyebrow-dot" /> A clearer way to study</p>
-          <h1>Make every<br /><em>study session</em><br />count.</h1>
-          <p className="hero-description">ExamMate turns the questions you are working on into clear, organised answers you can read, listen to and learn from — at your own pace.</p>
-          <div className="hero-actions"><a className="button button-dark" href="/download">Get ExamMate <span>↗</span></a><a className="button button-light" href="/study">Open the study app <span>→</span></a></div>
-          <p className="hero-note">Start on the web. Take your study sessions with you on mobile.</p>
-        </div>
-        <div className="hero-visual" aria-label="A preview of the ExamMate study experience">
-          <div className="visual-topline"><span>EXAMMATE / STUDY MODE</span><span>01 — 03</span></div>
-          <div className="paper-stack">
-            <div className="paper paper-back"><span className="paper-kicker">YOUR WORKSPACE</span><div className="paper-lines"><i/><i/><i/><i/></div></div>
-            <div className="paper paper-front">
-              <div className="paper-heading"><span className="paper-kicker">QUESTION 01 · BIOLOGY</span><span className="paper-mark">EM.</span></div>
-              <h2>Explain the process of photosynthesis.</h2><div className="answer-rule" />
-              <p className="answer-label">A CLEARER EXPLANATION</p>
-              <p className="answer-copy">Photosynthesis is the process by which green plants use light energy to convert carbon dioxide and water into glucose and oxygen.</p>
-              <div className="paper-footer"><span>LEARN MODE</span><span>01 / 04</span></div>
-            </div>
-            <div className="listen-card"><div className="listen-icon">Ⅱ</div><div className="listen-copy"><strong>Listen as you learn</strong><span>Phrase-by-phrase reading</span></div><div className="sound-bars"><i/><i/><i/><i/><i/></div></div>
+
+      <section className="em-home-hero">
+        <div className="em-hero-meta"><span>AN INDEPENDENT STUDY COMPANION</span><span>01 / INTRODUCTION</span></div>
+        <div className="em-hero-grid">
+          <div className="em-hero-copy">
+            <p className="em-kicker"><i /> Make room for understanding</p>
+            <h1>Learning is<br/>a practice.<br/><em>Make it yours.</em></h1>
+            <p className="em-lede">ExamMate helps you move beyond getting an answer. Work through questions, follow clear explanations and learn at a pace that feels right.</p>
+            <div className="em-actions"><a className="em-button em-button-ink" href="/study">Discover ExamMate Study <span>↗</span></a><a className="em-underlink" href="/download">Get the app <span>→</span></a></div>
           </div>
-          <div className="visual-caption"><span>FROM QUESTION TO UNDERSTANDING</span><span>SCROLL TO EXPLORE ↓</span></div>
+          <div className="em-composition" aria-label="An editorial illustration of a question being worked through">
+            <div className="em-composition-label"><span>FIELD NOTES / 001</span><span>THE STUDY DESK</span></div>
+            <div className="em-sheet em-sheet-back"><span>THINK IT THROUGH</span><div className="em-pencil-lines"><i/><i/><i/><i/><i/></div><b>02</b></div>
+            <div className="em-sheet em-sheet-main">
+              <div className="em-sheet-top"><span>EXAMMATE STUDY</span><span>01—04</span></div>
+              <p className="em-subject">BIOLOGY / QUESTION 01</p>
+              <h2>What makes a plant grow?</h2>
+              <div className="em-answer-rule"/>
+              <p className="em-answer-kicker">WORK THROUGH THE IDEA</p>
+              <p className="em-answer-text">Photosynthesis turns light energy into chemical energy. A process worth understanding, not just memorising.</p>
+              <div className="em-sheet-bottom"><span>LEARN MODE</span><span className="em-handnote">take your time ↗</span></div>
+            </div>
+            <div className="em-stamp">READ<br/>LISTEN<br/>LEARN</div>
+            <div className="em-composition-foot"><span>QUESTIONS ARE A STARTING POINT.</span><span>NOT THE FINISH LINE.</span></div>
+          </div>
+        </div>
+        <div className="em-hero-foot"><span>BUILT FOR THE WAY YOU STUDY</span><span>SCROLL TO EXPLORE ↓</span></div>
+      </section>
+
+      <section className="em-manifesto">
+        <p className="em-kicker">THE EXAMMATE IDEA / 02</p>
+        <div><h2>An answer can help.<br/><em>Understanding takes you further.</em></h2><p>Studying is full of small moments: a question you cannot quite solve, an explanation that needs another pass, an idea that finally clicks. ExamMate is being built for those moments — with practical tools that help you stay curious and keep moving.</p><a className="em-text-link" href="/study">Meet your study companion <span>↗</span></a></div>
+      </section>
+
+      <section className="em-index-section">
+        <div className="em-index-heading"><span>03 / THE PLATFORM</span><h2>One place to<br/><em>work things out.</em></h2></div>
+        <div className="em-index-list">
+          <a href="/study#questions"><span>01</span><strong>Start with a question</strong><small>Bring in a photo or text and turn it into something you can work through.</small><b>↗</b></a>
+          <a href="/study#understand"><span>02</span><strong>Find your way to understanding</strong><small>Choose a concise answer or a more detailed explanation.</small><b>↗</b></a>
+          <a href="/study#listen"><span>03</span><strong>Read. Listen. Follow along.</strong><small>Listen phrase by phrase and move at a pace that works for you.</small><b>↗</b></a>
         </div>
       </section>
-      <section className="proof-strip"><span>LESS CLUTTER.</span><span>MORE CLARITY.</span><span>BETTER STUDY SESSIONS.</span></section>
-      <section className="intro-section" id="how-it-works">
-        <div className="section-index">01 / THE IDEA</div>
-        <div className="intro-content"><p className="eyebrow">Study with more intention</p><h2>Good studying is not just about finding an answer. It is about <em>understanding it.</em></h2><p>Whether you are working through a past paper, revising a difficult topic or trying to make sense of a long explanation, ExamMate helps you slow things down and stay with the material.</p></div>
-      </section>
-      <section className="feature-section" id="features">
-        <div className="section-heading"><div><div className="section-index">02 / YOUR STUDY TOOLKIT</div><h2>Built around the<br /><em>way you learn.</em></h2></div><p>A focused set of tools for turning study material into something easier to work through.</p></div>
-        <div className="feature-grid">
-          <article className="feature-card feature-large"><div className="feature-number">01</div><div className="feature-symbol">▧</div><h3>Start with a question.</h3><p>Photograph an exam question or bring in text. ExamMate helps turn it into an organised answer you can work through.</p><span className="feature-tag">PHOTO · TEXT · IMPORT</span></article>
-          <article className="feature-card"><div className="feature-number">02</div><div className="feature-symbol">Aa</div><h3>Choose your pace.</h3><p>Use Quick mode for a concise response, or Learn mode when you want more explanation.</p><span className="feature-tag">QUICK · LEARN</span></article>
-          <article className="feature-card"><div className="feature-number">03</div><div className="feature-symbol">≋</div><h3>Read with your ears.</h3><p>Listen phrase by phrase, adjust the pace and follow along as you write or revise.</p><span className="feature-tag">VOICE · READING</span></article>
-          <article className="feature-card"><div className="feature-number">04</div><div className="feature-symbol">↗</div><h3>Pick up where you left off.</h3><p>Keep previous work in your history and return to the answers you want to revisit.</p><span className="feature-tag">SAVED HISTORY</span></article>
-        </div>
-      </section>
-      <section className="closing-section"><div className="closing-mark">EM.</div><p className="eyebrow">Your next study session starts here</p><h2>Bring the question.<br /><em>We’ll help with the rest.</em></h2><div className="hero-actions"><a className="button button-paper" href="/download">Download ExamMate <span>↗</span></a><a className="button button-outline-light" href="/study">Open the web app <span>→</span></a></div></section>
-      <footer className="site-footer"><a className="brand brand-footer" href="/"><img src="/icon-256.png" alt="" width="30" height="30" /><span>ExamMate</span></a><span className="footer-note">A better way to work through what you are learning.</span><div className="footer-links"><a href="/about">About</a><a href="/download">Download</a><a href="/study">Open app</a></div><span className="copyright">© {new Date().getFullYear()} ExamMate. A GeeGee Co. product.</span></footer>
+
+      <section className="em-home-end"><span className="em-kicker">YOUR NEXT PAGE IS A BLANK ONE.</span><h2>Bring a question.<br/><em>See where it takes you.</em></h2><a className="em-button em-button-paper" href="/app">Open the study app <span>↗</span></a></section>
+      <footer className="em-footer"><a className="em-wordmark" href="/"><span className="em-mark">e.</span><span>exammate</span></a><span>Learning, one question at a time.</span><div><a href="/study">Study</a><a href="/download">Download</a><a href="/app">Open app</a></div><small>© {new Date().getFullYear()} ExamMate · A GeeGee Co. product</small></footer>
     </main>
   );
 }
