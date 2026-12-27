@@ -59,7 +59,7 @@ try {
   writeFileSync('next.config.js', EXPORT_CONFIG);
   rmSync('out', { recursive: true, force: true });
   rmSync('.next/types', { recursive: true, force: true });
-  run('npx', ['next', 'build'], { EXPORT: '1' });
+  run('npx', ['next', 'build'], { EXPORT: '1', EXAMMATE_NATIVE: '1' });
 } finally {
   rmSync('next.config.js', { force: true });
   for (const [d, to] of moved.reverse()) {

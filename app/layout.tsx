@@ -1,14 +1,14 @@
 import type { ReactNode } from 'react';
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
+import './marketing.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://exammate.geegee.co.ke'),
   alternates: { canonical: '/' },
-  title: 'ExamMate',
-  description: 'Photograph exam questions, get organised answers, and listen line by line while you study.',
-  // Lets iPhone users add the site to their Home Screen and open it full screen, like an app.
-  appleWebApp: { capable: true, title: 'Exam Mate' },
+  title: 'ExamMate — Make every study session count',
+  description: 'Turn exam questions into clear, organised answers. Study at your pace with guided reading, voice tools and saved work.',
+  appleWebApp: { capable: true, title: 'ExamMate' },
 };
 
 export const viewport: Viewport = {
@@ -16,15 +16,11 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: 'cover',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f5f6f3' },
+    { media: '(prefers-color-scheme: light)', color: '#f4f3ed' },
     { media: '(prefers-color-scheme: dark)', color: '#090b0c' },
   ],
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
-  return (
-    <html lang="en">
-      <body>{children}</body>
-    </html>
-  );
+  return <html lang="en"><body>{children}</body></html>;
 }
