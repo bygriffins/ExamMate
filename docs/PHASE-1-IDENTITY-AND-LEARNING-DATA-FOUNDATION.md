@@ -6,7 +6,7 @@ Working branch: `phase-0/pilot-readiness-audit`
 
 ## Purpose
 
-Define the smallest safe path from ExamMate's existing single-device licensed study reader to a student learning product with durable identity and learning records. This document is a design gate, not a database migration or a production feature.
+Define the smallest safe path from ExamMate's existing single-device licensed study reader to a student learning product with durable identity and learning records. This document records the design and development implementation gate. The initial Supabase schema is now applied to the isolated synthetic-data development project; application sign-in and learner workflows remain unimplemented.
 
 ## Verified current state
 
@@ -123,4 +123,30 @@ Do not claim cross-device continuity until account identity, server persistence,
 
 ## Current decision
 
-**Supabase is approved. Singapore (`ap-southeast-1`) is the working default for a separate synthetic-data development project only**, as documented in `docs/PHASE-1-REGION-AND-CROSS-BORDER-DATA-TRANSFER-REVIEW.md`. This is not a measured Nairobi latency claim or a production-region approval. The owner may create the isolated development project, but must not enter real learner data or connect production. Account recovery, threat model, ODPC cross-border transfer mechanism, DPIA where required, child-consent process and safe migration path remain implementation/release gates. The successful CI run proves the existing branch builds and tests; it does not prove these future features are implemented or pilot-ready.
+**Supabase is approved and the isolated development project has been created. Singapore (`ap-southeast-1`) remains a development-only region choice**, as documented in `docs/PHASE-1-REGION-AND-CROSS-BORDER-DATA-TRANSFER-REVIEW.md`.
+
+## Implementation status — 28 December 2026
+
+- Supabase project: `exammate-dev` (`vigisrarfmawwreewthe`), Singapore, `ACTIVE_HEALTHY`.
+- The project is separate from the two pre-existing inactive Supabase projects; neither was modified.
+- Applied migrations are checked into `supabase/migrations/` and match the remote migration history:
+  - `20261227222012_initial_identity_foundation.sql`
+  - `20261227222036_identity_foundation_hardening.sql`
+- Created `public.student_profiles` (one row per Auth user; own-row RLS; display name and locale only).
+- Created append-only `public.consent_events` (own-row read/insert; no client update/delete; not a substitute for guardian consent or age verification).
+- Created `private.audit_events` (RLS enabled, service-role-only policy, no browser-role schema access).
+- RLS is enabled on all three tables. The anonymous role cannot read profiles; authenticated users have only the profile and consent privileges defined by the migration.
+- The profile `updated_at` field is maintained by a database trigger.
+- No Auth users, learner records, content, or real personal data have been inserted.
+- No app dependencies, application source, production Vercel settings, Redis licensing code, local history, or Android files have been changed.
+
+### Remaining Phase 1 gates
+
+- Implement and test server-side Supabase Auth session handling in the Next.js app and a separate native-safe authentication/token-storage approach for Capacitor before enabling sign-in.
+- Configure restricted Auth sign-up and redirect URLs in Supabase; do not enable public registration yet.
+- Add integration tests that prove two authenticated users cannot read or change each other's data, including attempted ownership reassignment.
+- Add server-side audit writing, account recovery, export/deletion, and consent withdrawal workflows.
+- Complete the Kenya cross-border transfer/DPA review, DPIA where required, and child-data/guardian-consent controls before real learner data or minors.
+- Connect only a protected Preview environment after application integration and secret handling are reviewed; production remains untouched.
+
+The database foundation is implemented, but Phase 1 is not yet fully release-ready and does not authorise live learner onboarding.. This is not a measured Nairobi latency claim or a production-region approval. The owner may create the isolated development project, but must not enter real learner data or connect production. Account recovery, threat model, ODPC cross-border transfer mechanism, DPIA where required, child-consent process and safe migration path remain implementation/release gates. The successful CI run proves the existing branch builds and tests; it does not prove these future features are implemented or pilot-ready.
